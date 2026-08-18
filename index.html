@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10140d">
+<meta name="description" content="aquryu brew. bottled cold brew pre-orders for davao city.">
+<title>aquryu brew / fuel the climb.</title>
+
+<link rel="preload" href="/assets/sora-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/worksans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/aquryu-dragon.jpg">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- ============================================================
+     dragon loader. renders first, lifts away to hand over to the store.
+     ============================================================ -->
+<div class="boot" id="boot" role="status" aria-label="loading aquryu brew">
+  <div class="boot-in">
+    <div class="mark" id="mark">
+      <img class="mark-img mark-ghost" src="/assets/aquryu-dragon.jpg" alt="" aria-hidden="true">
+      <span class="mark-fill"><img class="mark-img" src="/assets/aquryu-dragon.jpg" alt="" aria-hidden="true"></span>
+      <span class="mark-scan" aria-hidden="true"></span>
+    </div>
+    <div class="boot-word">
+      <strong>aquryu brew</strong>
+      <span>fuel the climb.</span>
+    </div>
+    <div class="boot-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     top bar. brand plus the three public destinations.
+     ============================================================ -->
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#order" aria-label="aquryu brew">
+      <img class="brand-mark" src="/assets/aquryu-dragon.jpg" alt="">
+      <span class="brand-name" aria-hidden="true">aquryu <b>brew</b></span>
+    </a>
+    <nav class="store-nav" aria-label="store sections">
+      <a class="store-nav-link" href="#order" data-public-route="order">order</a>
+      <a class="store-nav-link" href="#bottles" data-public-route="bottles">bottles</a>
+      <a class="store-nav-link" href="#about" data-public-route="about">about</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ============================================================
+     order. the default public view and the whole offer.
+     ============================================================ -->
+<section class="view public-view" id="view-order" data-public-view="order" aria-labelledby="order-home-h">
+  <div class="order-hero">
+    <div class="wrap">
+      <div class="batchline">
+        <span class="dot" id="batch-dot"></span>
+        <span class="label" id="batch-status">pre-orders open</span>
+        <span class="sep"></span>
+        <span class="label" id="batch-close-line">closes soon</span>
+      </div>
+
+      <h1 id="order-home-h" tabindex="-1">fuel the climb.</h1>
+      <p class="order-lede">bottled cold brew for whatever comes next.</p>
+
+      <div class="order-stock" aria-live="polite" aria-label="live batch stock">
+        <p class="order-stock-total"><strong id="stat-left"></strong><span id="stat-capacity">checking this batch</span></p>
+        <ul class="order-stock-items" id="stat-rows"></ul>
+      </div>
+
+      <p class="order-prices" id="order-prices" aria-live="polite"></p>
+
+      <div class="cta-row">
+        <button type="button" class="btn" id="cta-preorder" data-action="start-order">pre-order</button>
+        <a class="btn btn--ghost" href="#lookup" data-public-route="lookup">already ordered</a>
+      </div>
+
+      <p class="soldout-note" id="soldout-note" hidden>
+        <strong>this batch is sold out.</strong>
+        <span>the next batch opens soon.</span>
+      </p>
+
+      <p class="order-trust" id="order-trust">choose pickup or maxim.</p>
+      <p class="order-trust-meta"><span id="fact-ready">delivery starts on the release day</span></p>
+      <a class="bottles-invite" href="#bottles">see both bottles</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     bottles. black left, latte right.
+     ============================================================ -->
+<section class="view public-view" id="view-bottles" data-public-view="bottles" aria-labelledby="bottles-h" hidden>
+  <div class="public-view-inner">
+    <div class="wrap">
+      <p class="eyebrow">bottles</p>
+      <h2 id="bottles-h" tabindex="-1">two bottles. one strong batch.</h2>
+      <p class="view-support">pick the one you want. change the quantity before checkout.</p>
+      <div class="prod-grid" id="prod-grid"></div>
+      <p class="fineprint" id="catalog-note">350 ml bottles. brewed in davao city.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     about. one vertical route from circuits to cold brew.
+     ============================================================ -->
+<section class="view public-view" id="view-about" data-public-view="about" aria-labelledby="about-h" hidden>
+  <div class="public-view-inner">
+    <div class="wrap about-wrap">
+      <p class="eyebrow">from circuits to cold brew</p>
+      <h2 id="about-h" tabindex="-1">built through the climb.</h2>
+      <p class="view-support">the route from electronics to ai, and then to a bottle built from the ground up.</p>
+
+      <ol class="route-list" aria-label="adam's route to aquryu brew">
+        <li class="route-stop">
+          <span class="route-year">2021</span>
+          <h3>electronics engineering</h3>
+          <p>i started electronics engineering in davao and learned by building circuits and systems.</p>
+        </li>
+        <li class="route-stop">
+          <span class="route-year">2024</span>
+          <h3>iot in the real world</h3>
+          <p>i focused on connected devices and finished the degree with projects that had to work outside the classroom.</p>
+        </li>
+        <li class="route-stop">
+          <span class="route-year">2025</span>
+          <h3>ic design in taiwan</h3>
+          <p>i took a master's in taiwan for ic design. i moved back to davao to build work with more immediate impact.</p>
+        </li>
+        <li class="route-stop">
+          <span class="route-year">2026</span>
+          <h3>building the full system</h3>
+          <p>i work as an ai engineer at a b2b saas startup. aquryu brew brings the product, software, and community into one build.</p>
+        </li>
+      </ol>
+
+      <div class="group-cta" data-group-block hidden>
+        <b>want to follow the build?</b>
+        <span>request to join the facebook group for batch updates, feedback, and the systems behind aquryu.</span>
+        <a class="btn btn--ghost" data-group-link target="_blank" rel="noopener" hidden>request to join</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     pre-order wizard. a private view state, never a route.
+     ============================================================ -->
+<section class="view" id="view-preorder" hidden aria-labelledby="preorder-title">
+  <div class="wrap narrow">
+    <a class="backlink" href="#order" data-store-back>back to the store</a>
+    <h2 class="view-title" id="preorder-title" tabindex="-1">pre-order</h2>
+
+    <ol class="stepbar" id="stepbar" aria-label="pre-order progress">
+      <li data-step="1"><span>01</span> bottles</li>
+      <li data-step="2"><span>02</span> details</li>
+      <li data-step="3"><span>03</span> delivery</li>
+      <li data-step="4"><span>04</span> payment</li>
+    </ol>
+
+    <form id="order-form" novalidate autocomplete="on">
+
+      <!-- step 1 -->
+      <section class="step" data-step="1" aria-labelledby="s1-h">
+        <h3 class="step-h" id="s1-h" tabindex="-1">how many bottles?</h3>
+        <p class="step-sub">stock is live. you cannot order more than the batch has.</p>
+        <div class="qty-list" id="qty-list"></div>
+        <p class="err" id="err-qty" hidden></p>
+        <div class="totalbar">
+          <span class="label">order total</span>
+          <b id="t1-total">PHP 0</b>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn" data-go="2">continue</button>
+        </div>
+      </section>
+
+      <!-- step 2 -->
+      <section class="step" data-step="2" hidden aria-labelledby="s2-h">
+        <h3 class="step-h" id="s2-h" tabindex="-1">who is this for?</h3>
+        <p class="step-sub">we use your phone number to find your order later. keep it exact.</p>
+        <div class="field">
+          <label for="f-name">name or nickname</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" enterkeyhint="next" aria-describedby="hint-name err-name">
+          <p class="hint" id="hint-name">whatever we should call you on drop day.</p>
+          <p class="err" id="err-name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-phone">phone number</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxxx" enterkeyhint="next" aria-describedby="hint-phone err-phone">
+          <p class="hint" id="hint-phone">philippine mobile number. we message your order updates here.</p>
+          <p class="err" id="err-phone" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-occupation">industry or occupation <span class="opt">optional</span></label>
+          <input id="f-occupation" name="occupation" type="text" autocomplete="organization-title" enterkeyhint="next" maxlength="80" aria-describedby="hint-occupation">
+          <p class="hint" id="hint-occupation">we use this to connect you with people in the same field.</p>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn" data-go="3">continue</button>
+          <button type="button" class="btn btn--ghost" data-go="1">back</button>
+        </div>
+      </section>
+
+      <!-- step 3 -->
+      <section class="step" data-step="3" hidden aria-labelledby="s3-h">
+        <h3 class="step-h" id="s3-h" tabindex="-1">choose delivery or pickup</h3>
+        <p class="step-sub">maxim delivery is booked by us. we message you the delivery cost 1 to 2 days after your pre-order, and you pay the rider on arrival.</p>
+
+        <div class="pickgrid" role="radiogroup" aria-labelledby="s3-h">
+          <label class="pick">
+            <input type="radio" name="method" value="maxim" checked>
+            <span class="pick-in">
+              <b>maxim delivery</b>
+              <span>inside davao city. we send a rider on drop day.</span>
+              <i>you pay the rider</i>
+            </span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="method" value="pickup">
+            <span class="pick-in">
+              <b>pickup</b>
+              <span>meet us at the drop point. nothing extra to pay.</span>
+              <i>free</i>
+            </span>
+          </label>
+        </div>
+
+        <div id="maxim-block">
+          <div class="field">
+            <label for="f-address">complete address</label>
+            <textarea id="f-address" name="address" rows="3" autocomplete="street-address" placeholder="house or unit number, street, barangay, city" aria-describedby="err-address"></textarea>
+            <p class="err" id="err-address" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-landmark">landmark</label>
+            <input id="f-landmark" name="landmark" type="text" placeholder="the nearest thing a rider can see from the road" aria-describedby="err-landmark">
+            <p class="err" id="err-landmark" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-note">delivery note <span class="opt">optional</span></label>
+            <input id="f-note" name="note" type="text" placeholder="gate code, call on arrival, leave with guard">
+          </div>
+
+          <div class="field">
+            <span class="flabel">map pin <span class="opt">optional but it helps</span></span>
+            <p class="hint">tap the map to drop your pin. drag it if you need to correct it.</p>
+            <div class="map-shell">
+              <div id="map" role="application" aria-label="delivery map, tap to place your pin"></div>
+              <div class="map-fallback" id="map-fallback" hidden>
+                <b>the map did not load.</b>
+                <span>you can continue without a pin. your address and landmark are enough.</span>
+              </div>
+            </div>
+            <p class="pin-line" id="pin-line">no pin placed yet.</p>
+            <button type="button" class="btn btn--compact btn--ghost" id="clear-pin" hidden>clear pin</button>
+          </div>
+        </div>
+
+        <div id="pickup-block" hidden>
+          <div class="notice">
+            <b>pickup point</b>
+            <span>matina area, davao city. we message the exact spot and time with your reference. no address needed from you.</span>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn" data-go="4">continue</button>
+          <button type="button" class="btn btn--ghost" data-go="2">back</button>
+        </div>
+      </section>
+
+      <!-- step 4 -->
+      <section class="step" data-step="4" hidden aria-labelledby="s4-h">
+        <h3 class="step-h" id="s4-h" tabindex="-1">pay and send the receipt</h3>
+        <p class="step-sub">send the exact total, then upload the screenshot. we save your pre-order right away and check the receipt in the background.</p>
+
+        <div class="paybar">
+          <span class="label">to send</span>
+          <b id="t4-total">PHP 0</b>
+        </div>
+
+        <div class="pickgrid" role="radiogroup" aria-label="payment method">
+          <label class="pick pick--qr">
+            <input type="radio" name="payment" value="gcash" checked>
+            <span class="pick-in">
+              <b>gcash</b>
+              <span class="qr" data-qr="gcash"></span>
+              <i class="qr-warn">send the exact order total to this account.</i>
+            </span>
+          </label>
+          <label class="pick pick--qr">
+            <input type="radio" name="payment" value="gotyme">
+            <span class="pick-in">
+              <b>gotyme</b>
+              <span class="qr" data-qr="gotyme"></span>
+              <i class="qr-warn">send the exact order total to this account.</i>
+            </span>
+          </label>
+        </div>
+
+        <div class="notice notice--warn" id="payment-demo-note">
+          <b>the payment codes are not open yet.</b>
+          <span>do not send money. we contact you about payment after you place the order.</span>
+        </div>
+
+        <div class="field">
+          <label for="f-receipt">payment receipt</label>
+          <p class="hint">a screenshot or photo up to 50 mb. large images are compressed before we store them.</p>
+          <div class="uploader">
+            <input id="f-receipt" name="receipt" type="file" accept="image/*" aria-describedby="up-state err-receipt">
+            <label class="uploader-btn" for="f-receipt">choose image</label>
+            <span class="uploader-name" id="up-name">no file chosen</span>
+          </div>
+          <p class="up-state" id="up-state" role="status" hidden></p>
+          <figure class="receipt-prev" id="receipt-prev" hidden>
+            <img id="receipt-img" alt="your uploaded payment receipt">
+            <figcaption id="receipt-cap"></figcaption>
+          </figure>
+          <p class="err" id="err-receipt" hidden></p>
+        </div>
+
+        <div class="step-actions">
+          <button type="submit" class="btn" id="submit-order">place pre-order</button>
+          <button type="button" class="btn btn--ghost" data-go="3">back</button>
+        </div>
+        <p class="fineprint" id="privacy-note">we store your order details and receipt securely so you can check the order later.</p>
+      </section>
+
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================
+     confirmation. a private view state, never a route.
+     ============================================================ -->
+<section class="view" id="view-confirm" hidden aria-labelledby="confirm-h">
+  <div class="wrap narrow">
+    <div class="confirm-head">
+      <span class="tick" aria-hidden="true"></span>
+      <h2 id="confirm-h" tabindex="-1">your pre-order is in.</h2>
+      <p class="step-sub">we saved your order and payment receipt.</p>
+    </div>
+
+    <div class="refcard">
+      <span class="label">your order reference</span>
+      <div class="refrow">
+        <b id="c-ref">AQ-000000</b>
+        <button type="button" class="btn btn--compact btn--ghost" id="copy-ref">copy</button>
+      </div>
+      <p class="refwarn">save this or screenshot it now. you need the reference and your phone number to check or cancel your order.</p>
+    </div>
+
+    <dl class="summary" id="c-summary"></dl>
+
+    <div class="notice notice--good">
+      <b>coffee is ready on</b>
+      <span id="c-ready">-</span>
+    </div>
+
+    <div class="notice" id="c-delivery-note" hidden>
+      <b>your delivery cost comes by message</b>
+      <span>we message you the maxim delivery cost 1 to 2 days after this pre-order. you pay the rider on arrival.</span>
+    </div>
+
+    <div class="notice">
+      <b>you can cancel until</b>
+      <span id="c-deadline">-</span>
+    </div>
+
+    <section class="section section--flush" aria-labelledby="c-story-h">
+      <div class="sec-head"><h2 id="c-story-h">now the part after the order</h2></div>
+      <p class="story-p">i am adam, an electronics engineering graduate who now works as an ai engineer. i built this pre-order system myself, front to back. this coffee is also proof that one person can build a product, its system, and the community around it.</p>
+      <p class="story-p">the mark is a koi that becomes a water dragon. it does not happen from luck. it happens from pressure, ambition, and self-direction. that is the whole idea behind aquryu.</p>
+
+      <div class="grouprow" data-group-block hidden>
+        <div>
+          <b>optional: join the group</b>
+          <span>coffee updates, honest feedback, productivity, technology, electronics, automation, and responsible ai. no pressure, the coffee is the point.</span>
+        </div>
+        <a class="btn btn--ghost" data-group-link target="_blank" rel="noopener" hidden>request to join</a>
+      </div>
+
+      <div class="social-row" data-socials></div>
+    </section>
+
+    <div class="step-actions">
+      <a class="btn btn--ghost" href="#order" data-store-back>back to the store</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     already ordered. a stable public task destination.
+     ============================================================ -->
+<section class="view" id="view-lookup" aria-labelledby="lookup-h" hidden>
+  <div class="wrap narrow">
+    <a class="backlink" href="#order">back to the store</a>
+    <h2 class="view-title" id="lookup-h" tabindex="-1">already ordered</h2>
+    <p class="step-sub">enter your reference and the phone number you used. your name alone will not find the order.</p>
+
+    <form id="lookup-form" novalidate>
+      <div class="field">
+        <label for="l-ref">order reference</label>
+        <input id="l-ref" name="ref" type="text" placeholder="AQ-7K4P9M" autocapitalize="characters" spellcheck="false" aria-describedby="err-lookup">
+      </div>
+      <div class="field">
+        <label for="l-phone">phone number</label>
+        <input id="l-phone" name="phone" type="tel" inputmode="tel" placeholder="09xx xxx xxxx">
+      </div>
+      <p class="err" id="err-lookup" hidden></p>
+      <div class="step-actions">
+        <button type="submit" class="btn">find my order</button>
+      </div>
+    </form>
+
+    <div id="lookup-result" hidden>
+      <hr class="rule">
+      <div class="refcard">
+        <span class="label">order reference</span>
+        <div class="refrow"><b id="l-out-ref">-</b><span class="statustag" id="l-status">reserved</span></div>
+      </div>
+      <dl class="summary" id="l-summary"></dl>
+      <div id="l-cancel-zone"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="label">aquryu brew / davao city</span>
+    <span class="label" id="environment-label">live pre-orders.</span>
+  </div>
+</footer>
+
+<!-- ============================================================
+     admin drawer
+     ============================================================ -->
+<div class="drawer-backdrop" id="admin-backdrop" hidden></div>
+<aside class="drawer" id="admin" hidden aria-labelledby="admin-h" role="dialog" aria-modal="true">
+  <header class="drawer-head">
+    <div>
+      <h2 id="admin-h" tabindex="-1">admin</h2>
+      <p class="hint" id="admin-hint">manage the live product catalog.</p>
+    </div>
+    <button type="button" class="iconbtn" data-action="close-admin" aria-label="close admin">&times;</button>
+  </header>
+
+  <div class="drawer-body">
+    <form id="admin-login" class="admin-login" hidden>
+      <div class="field">
+        <label for="admin-email">Supabase email</label>
+        <input id="admin-email" type="email" value="adamgemenez@gmail.com" autocomplete="username" required aria-describedby="admin-login-error">
+      </div>
+      <div class="field">
+        <label for="admin-password">Supabase password</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required aria-describedby="admin-login-error">
+        <p class="err" id="admin-login-error" hidden></p>
+      </div>
+      <button type="submit" class="btn">sign in</button>
+    </form>
+
+    <section id="admin-live" hidden aria-labelledby="admin-products-h">
+      <div class="sec-head sec-head--sm">
+        <h3 id="admin-products-h">products</h3>
+        <button type="button" class="btn btn--tiny btn--ghost" id="admin-logout">sign out</button>
+      </div>
+      <form id="admin-price-form">
+        <div class="admin-products">
+          <article class="admin-product">
+            <div class="admin-product-head">
+              <div class="admin-product-preview" data-admin-preview="black"><span>no image yet</span></div>
+              <div class="field">
+                <label for="admin-price-black">black price in PHP</label>
+                <input id="admin-price-black" type="number" inputmode="numeric" min="1" max="10000" step="1" required>
+              </div>
+            </div>
+            <div class="field admin-image-field">
+              <label for="admin-image-black">black drink image</label>
+              <input id="admin-image-black" type="file" accept="image/jpeg,image/png,image/webp" data-admin-image="black">
+              <p class="hint">jpg, png, or webp. maximum 3 mb after compression.</p>
+            </div>
+            <button type="button" class="btn btn--tiny btn--ghost" data-upload-product="black">upload black image</button>
+          </article>
+
+          <article class="admin-product">
+            <div class="admin-product-head">
+              <div class="admin-product-preview" data-admin-preview="latte"><span>no image yet</span></div>
+              <div class="field">
+                <label for="admin-price-latte">latte price in PHP</label>
+                <input id="admin-price-latte" type="number" inputmode="numeric" min="1" max="10000" step="1" required>
+              </div>
+            </div>
+            <div class="field admin-image-field">
+              <label for="admin-image-latte">latte drink image</label>
+              <input id="admin-image-latte" type="file" accept="image/jpeg,image/png,image/webp" data-admin-image="latte">
+              <p class="hint">jpg, png, or webp. maximum 3 mb after compression.</p>
+            </div>
+            <button type="button" class="btn btn--tiny btn--ghost" data-upload-product="latte">upload latte image</button>
+          </article>
+        </div>
+        <div class="step-actions admin-save-row">
+          <button type="submit" class="btn" id="admin-save-prices">save both prices</button>
+        </div>
+      </form>
+
+      <div class="sec-head sec-head--sm">
+        <h3>stock</h3>
+        <span class="label" id="admin-batch-label">current batch</span>
+      </div>
+      <form id="admin-stock-form">
+        <div class="admin-products">
+          <article class="admin-product">
+            <div class="field">
+              <label for="admin-stock-black">black bottles in this batch</label>
+              <input id="admin-stock-black" type="number" inputmode="numeric" min="0" max="999" step="1" required>
+              <p class="hint" data-stock-hint="black">reserved 0. left 0.</p>
+            </div>
+          </article>
+          <article class="admin-product">
+            <div class="field">
+              <label for="admin-stock-latte">latte bottles in this batch</label>
+              <input id="admin-stock-latte" type="number" inputmode="numeric" min="0" max="999" step="1" required>
+              <p class="hint" data-stock-hint="latte">reserved 0. left 0.</p>
+            </div>
+          </article>
+        </div>
+        <div class="step-actions admin-save-row">
+          <button type="submit" class="btn" id="admin-save-stock">save both stock counts</button>
+        </div>
+        <p class="fineprint">this sets the current batch and the weekly default. you cannot go below the bottles that customers already reserved.</p>
+      </form>
+
+      <div class="sec-head sec-head--sm">
+        <h3>schedule</h3>
+        <span class="label" id="admin-schedule-label">current batch</span>
+      </div>
+      <form id="admin-schedule-form">
+        <div class="admin-products">
+          <article class="admin-product">
+            <div class="field">
+              <label for="admin-ready-at">release, when the coffee is ready</label>
+              <input id="admin-ready-at" type="datetime-local" step="900" required aria-describedby="admin-schedule-error">
+              <p class="hint">the store shows this date as the delivery day.</p>
+            </div>
+          </article>
+          <article class="admin-product">
+            <div class="field">
+              <label for="admin-close-at">pre-orders close</label>
+              <input id="admin-close-at" type="datetime-local" step="900" required aria-describedby="admin-schedule-error">
+              <p class="hint">after this time the store stops new orders.</p>
+            </div>
+          </article>
+        </div>
+        <p class="err" id="admin-schedule-error" hidden></p>
+        <div class="step-actions admin-save-row">
+          <button type="submit" class="btn" id="admin-save-schedule">save the batch dates</button>
+        </div>
+        <p class="fineprint">the close time must be in the future and before the release time. the batch keeps its stock and its orders. to stop sales now, set the stock to the reserved count.</p>
+      </form>
+
+      <div class="sec-head sec-head--sm"><h3>this batch</h3></div>
+      <div class="admin-stats" id="admin-live-stats"></div>
+
+      <div class="sec-head sec-head--sm">
+        <h3>orders</h3>
+        <span class="label" id="admin-live-count">no orders yet</span>
+        <button type="button" class="btn btn--tiny btn--ghost" id="admin-refresh">refresh</button>
+      </div>
+      <div class="admin-orders" id="admin-live-orders"></div>
+    </section>
+
+    <div id="admin-demo">
+    <div class="admin-stats" id="admin-stats"></div>
+
+    <div class="sec-head sec-head--sm"><h3>groups</h3></div>
+    <div class="admin-groups" id="admin-groups"></div>
+
+    <div class="sec-head sec-head--sm"><h3>orders</h3><span class="label" id="admin-count">0 orders</span></div>
+    <div class="admin-orders" id="admin-orders"></div>
+
+    <div class="devbar" id="devbar" data-open="false">
+      <button type="button" class="dev-toggle" id="dev-toggle" aria-expanded="false" aria-controls="dev-panel">
+        <span class="dev-dot"></span> demonstration controls
+      </button>
+      <div class="dev-panel" id="dev-panel" hidden>
+        <p class="dev-now">demonstration clock: <b id="dev-clock">-</b></p>
+        <div class="dev-row">
+          <button type="button" class="dev-btn" data-skip="1">+1 h</button>
+          <button type="button" class="dev-btn" data-skip="24">+24 h</button>
+          <button type="button" class="dev-btn" data-skip="73">+73 h</button>
+          <button type="button" class="dev-btn" data-skip="0">reset clock</button>
+        </div>
+        <div class="dev-row">
+          <button type="button" class="dev-btn" id="dev-expired">make an expired order</button>
+          <button type="button" class="dev-btn" id="dev-sellout">sell out the batch</button>
+        </div>
+        <p class="dev-note">these controls do not exist in the live store.</p>
+      </div>
+    </div>
+
+    <hr class="rule">
+    <button type="button" class="btn btn--danger" id="reset-demo">reset the demonstration</button>
+    <p class="fineprint">this clears every local order and puts stock back to 12 and 12.</p>
+    </div>
+  </div>
+</aside>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

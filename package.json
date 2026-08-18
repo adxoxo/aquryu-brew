@@ -1,0 +1,13 @@
+{
+  "name": "aquryu-brew",
+  "private": true,
+  "scripts": {
+    "build": "cp index.html styles.css app.js config.js dist/ && cp index.html dist/admin.html && mkdir -p dist/assets && cp assets/* dist/assets/",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name aquryu-brew-prototype --branch main",
+    "test": "node smoke-test.js",
+    "test:browser": "playwright test browser-test.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
+}

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Local secrets. The service-role key lives here and in Cloudflare secrets.
+.env
+.env.*
+!.env.example
+
+# Build output. `npm run build` copies it from the source files.
+dist/
+
+# Tool state and caches
+.wrangler/
+supabase/.temp/
+
+# Test output
+playwright-report/
+test-results/
+
+# Scratch files
+*.tmp.js
